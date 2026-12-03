@@ -5,9 +5,10 @@
 
 **A Historical Exploration App Built with Flutter**
 
-Discover historical civilizations, explore famous historical figures, learn about ancient wars, and browse historical books and souvenirs through an engaging mobile experience.
+Explore historical periods, discover famous figures, learn about ancient wars, and browse historical books and souvenirs through a bilingual mobile application.
 
-![Flutter](https://img.shields.io/badge/Flutter-Dart%20%5E3.10.8-02569B?logo=flutter&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-Mobile%20Development-02569B?logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-SDK%20%5E3.10.8-0175C2?logo=dart&logoColor=white)
 ![State Management](https://img.shields.io/badge/State%20Management-Cubit-blue)
 ![Backend](https://img.shields.io/badge/Backend-Firebase-orange?logo=firebase&logoColor=white)
 ![Localization](https://img.shields.io/badge/Localization-Arabic%20%7C%20English-green)
@@ -26,48 +27,47 @@ Discover historical civilizations, explore famous historical figures, learn abou
 
 ## ✨ Features
 
-- **User Authentication:** Create accounts and log in using email and password.
-- **Email Verification:** Send email verification messages during registration.
-- **Password Recovery:** Reset forgotten passwords through email.
-- **Historical Periods:** Explore different historical eras and civilizations.
-- **Historical Figures:** Discover famous historical personalities and their stories.
-- **Ancient Wars:** Explore historical battles and wars.
-- **Historical Books:** Browse a collection of historical books.
-- **Historical Souvenirs:** Explore historical-themed souvenirs.
-- **Detailed Information:** View descriptions and information about historical content.
-- **User Profile:** View personal account information.
-- **Local Preferences:** Store selected application preferences using SharedPreferences.
-- **Multi-Language Support:** Arabic and English localization.
-- **Light & Dark Themes:** Support both themes and follow the device system settings.
+- **User Authentication:** Register and sign in using email and password.
+- **Email Verification:** Send verification emails during account registration and check verification status during login.
+- **Password Recovery:** Request password reset emails.
+- **Historical Periods:** Explore historical periods, including Ancient Egypt and the Islamic Era.
+- **Historical Figures:** Discover historical personalities such as Saladin, Napoleon, and Richard the Lionheart.
+- **Ancient Wars:** Browse information about historical battles and wars.
+- **Historical Books:** Explore a collection of historical books.
+- **Historical Souvenirs:** Browse historical-themed souvenirs.
+- **Content Details:** View descriptions and images for historical topics.
+- **User Profile:** Retrieve and display account information stored in Firestore.
+- **Bilingual Interface:** Arabic and English localization resources with RTL support for Arabic.
+- **Light & Dark Themes:** Two application themes with system-based theme selection.
+- **Bottom Navigation:** Navigate between the main application sections.
 
 ## 🛠️ Tech Stack
 
 | Technology | Purpose |
 |---|---|
-| Flutter & Dart | Cross-platform app development |
+| Flutter & Dart | Cross-platform application development |
 | Flutter Bloc / Cubit | State management |
 | Firebase Core | Firebase initialization |
-| Firebase Authentication | User authentication |
-| Cloud Firestore | User data storage |
+| Firebase Authentication | User registration and authentication |
+| Cloud Firestore | User profile data storage |
 | Shared Preferences | Local key-value storage |
-| GetIt | Dependency management |
-| GoRouter | Navigation and routing |
+| GetIt | Service locator |
+| GoRouter | Application navigation |
 | Easy Localization | Arabic and English localization |
 | Flutter SVG | SVG asset rendering |
-| Cached Network Image | Network image caching |
-| Carousel Slider | Carousel components |
-| Readmore | Expandable text content |
+| Carousel Slider | Image carousel |
 | Persistent Bottom Nav Bar | Bottom navigation |
 
 ## 🏗️ Project Structure
 
-The project follows a feature-oriented structure, separating application features, presentation components, state management, and shared utilities.
+The project uses a feature-oriented structure to organize application screens, state management, data models, and shared components.
 
 ```text
 lib/
 ├── app/
 │   ├── app.dart
-│   └── boot.dart
+│   ├── boot.dart
+│   └── dev.dart
 │
 ├── core/
 │   ├── components/
@@ -103,50 +103,57 @@ lib/
 
 ## 🔥 Firebase Integration
 
-Dalel integrates Firebase services to handle user authentication and account data.
+Dalel uses Firebase services for account authentication and user profile storage.
 
 ### Firebase Authentication
 
-- User registration with email and password.
-- Login and logout.
-- Password reset emails.
-- Email verification during registration.
-- Authentication state handling.
+- Create accounts using email and password.
+- Sign in and sign out.
+- Send email verification messages.
+- Check email verification status during login.
+- Send password reset emails.
+- Handle authentication errors.
 
 ### Cloud Firestore
 
-- Store user profile information.
-- Save first name, last name, and email.
-- Retrieve user account data.
+User profile information is stored in the `users` collection.
 
-## 💾 Local Data Management
+The stored account data includes:
 
-The application uses **SharedPreferences** through a custom `CacheHelper` class for local key-value storage.
+- First name.
+- Last name.
+- Email address.
 
-It provides methods to:
+The application retrieves this information to display the user's profile.
 
-- Save application preferences.
-- Retrieve stored values.
-- Remove specific entries.
-- Check whether a key exists.
-- Clear stored preferences.
+## 💾 Local Data Storage
+
+The application uses **SharedPreferences** through a custom `CacheHelper` class.
+
+The helper provides methods for:
+
+- Saving String, Boolean, Integer, and Double values.
+- Retrieving stored values.
+- Removing individual entries.
+- Checking whether a key exists.
+- Clearing stored preferences.
 
 ## 🌍 Localization & Themes
 
-- Arabic and English language support.
+- Arabic and English translation resources.
 - Localization powered by `easy_localization`.
-- Right-to-left (RTL) layout support for Arabic.
-- Light and dark themes.
-- Theme mode follows the device system settings.
+- RTL layout support for Arabic.
+- Light and dark application themes.
+- Theme selection follows the device system setting.
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- Flutter SDK
-- Dart SDK `^3.10.8`
-- Android Studio or VS Code
-- A Firebase project
+- Flutter SDK.
+- Dart SDK `^3.10.8`.
+- Android Studio or VS Code.
+- A Firebase project.
 
 ### Installation
 
@@ -168,13 +175,13 @@ It provides methods to:
    flutter pub get
    ```
 
-4. Configure Firebase:
+4. Configure Firebase for your own project:
 
    - Create a Firebase project.
-   - Enable Email/Password Authentication.
+   - Enable Email/Password authentication.
    - Create a Cloud Firestore database.
-   - Configure your Android and iOS Firebase applications.
-   - Generate your Firebase configuration files.
+   - Configure the application using FlutterFire CLI.
+   - Update the Firebase configuration files.
 
 5. Run the application:
 
@@ -189,7 +196,6 @@ It provides methods to:
 Flutter Developer
 
 - GitHub: [@elsankary02](https://github.com/elsankary02)
-- LinkedIn: [Mohamed Ibrahim](https://www.linkedin.com/in/mohamed-ibrahim-3734b2330/)
 
 ---
 
