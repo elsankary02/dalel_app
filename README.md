@@ -1,253 +1,200 @@
-# 📚 Dalel - Historical Explorer App
 
-Dalel is a modern Flutter application designed to help users discover and explore historical civilizations, famous historical figures, ancient wars, books, and historical artifacts from around the world.
+<div align="center">
 
-The application provides an intuitive user experience with Firebase integration for authentication, cloud database, and storage services.
+# 🏛️ Dalel | دليل
+
+**A Historical Exploration App Built with Flutter**
+
+Discover historical civilizations, explore famous historical figures, learn about ancient wars, and browse historical books and souvenirs through an engaging mobile experience.
+
+![Flutter](https://img.shields.io/badge/Flutter-Dart%20%5E3.10.8-02569B?logo=flutter&logoColor=white)
+![State Management](https://img.shields.io/badge/State%20Management-Cubit-blue)
+![Backend](https://img.shields.io/badge/Backend-Firebase-orange?logo=firebase&logoColor=white)
+![Localization](https://img.shields.io/badge/Localization-Arabic%20%7C%20English-green)
+
+</div>
 
 ---
 
-## 📱 Preview
+## 📱 App Showcase
 
-![Image](https://github.com/user-attachments/assets/b891833c-0f32-4ac9-8cb0-5d5fcb47cca5)
-![Image](https://github.com/user-attachments/assets/69c86153-050c-4e02-a717-a35960686a30)
+<div align="center">
 
----
+![Dalel App Showcase](assets/images/dalel-showcase.png)
+
+</div>
 
 ## ✨ Features
 
-### 🔐 Authentication
+- **User Authentication:** Create accounts and log in using email and password.
+- **Email Verification:** Send email verification messages during registration.
+- **Password Recovery:** Reset forgotten passwords through email.
+- **Historical Periods:** Explore different historical eras and civilizations.
+- **Historical Figures:** Discover famous historical personalities and their stories.
+- **Ancient Wars:** Explore historical battles and wars.
+- **Historical Books:** Browse a collection of historical books.
+- **Historical Souvenirs:** Explore historical-themed souvenirs.
+- **Detailed Information:** View descriptions and information about historical content.
+- **User Profile:** View personal account information.
+- **Local Preferences:** Store selected application preferences using SharedPreferences.
+- **Multi-Language Support:** Arabic and English localization.
+- **Light & Dark Themes:** Support both themes and follow the device system settings.
 
-* Sign Up with Email & Password
-* Login
-* Forgot Password
-* Logout
-* Firebase Authentication
+## 🛠️ Tech Stack
 
-### 🏛️ Historical Content
+| Technology | Purpose |
+|---|---|
+| Flutter & Dart | Cross-platform app development |
+| Flutter Bloc / Cubit | State management |
+| Firebase Core | Firebase initialization |
+| Firebase Authentication | User authentication |
+| Cloud Firestore | User data storage |
+| Shared Preferences | Local key-value storage |
+| GetIt | Dependency management |
+| GoRouter | Navigation and routing |
+| Easy Localization | Arabic and English localization |
+| Flutter SVG | SVG asset rendering |
+| Cached Network Image | Network image caching |
+| Carousel Slider | Carousel components |
+| Readmore | Expandable text content |
+| Persistent Bottom Nav Bar | Bottom navigation |
 
-* Historical Periods
-* Historical Characters
-* Ancient Wars
-* Historical Books
-* Historical Souvenirs
-* Detailed information pages
+## 🏗️ Project Structure
 
-### 🔍 Search
-
-* Search historical characters
-* Search historical periods
-* Fast and simple search experience
-
-### 👤 User Profile
-
-* User profile page
-* Edit profile
-* Account settings
-* Logout
-
-### ☁️ Firebase Integration
-
-* Firebase Authentication
-* Cloud Firestore
-
-### 🌍 Localization
-
-* Easy Localization
-
-### 🎨 Modern UI
-
-* Responsive design
-* Clean architecture
-* Smooth navigation
-* Reusable widgets
-
----
-
-# 🛠 Tech Stack
-
-### Framework
-
-* Flutter
-* Dart
-
-### State Management
-
-* Flutter Bloc (Cubit)
-
-### Backend
-
-* Firebase Authentication
-* Cloud Firestore
-
-### Packages
-
-* flutter_bloc
-* firebase_core
-* firebase_auth
-* cloud_firestore
-* firebase_storage
-* easy_localization
-* flutter_svg
-* carousel_slider
-* cached_network_image
-* readmore
-* shared_preferences
-* flutter_launcher_icons 
-
----
-
-# 📂 Project Structure
+The project follows a feature-oriented structure, separating application features, presentation components, state management, and shared utilities.
 
 ```text
 lib/
-│
 ├── app/
+│   ├── app.dart
+│   └── boot.dart
+│
 ├── core/
 │   ├── components/
-│   ├── constants/
+│   ├── databases/
+│   │   ├── cache/
+│   │   └── firebase_strings.dart
 │   ├── functions/
+│   ├── model/
+│   ├── router/
 │   ├── themes/
 │   └── utils/
 │
 ├── feature/
 │   ├── auth/
-│   ├── home/
-│   ├── search/
-│   ├── profile/
+│   │   ├── data/
+│   │   └── presentation/
 │   ├── cart/
-│   ├── favorite/
-│   └── onboarding/
+│   │   ├── data/
+│   │   └── presentation/
+│   ├── home/
+│   │   ├── data/
+│   │   └── presentation/
+│   ├── on_boarding/
+│   ├── profile/
+│   │   ├── data/
+│   │   └── presentation/
+│   ├── search/
+│   └── splash/
 │
+├── firebase_options.dart
 └── main.dart
 ```
 
----
+## 🔥 Firebase Integration
 
-# 🔥 Firebase Services
+Dalel integrates Firebase services to handle user authentication and account data.
 
 ### Firebase Authentication
 
-* User Registration
-* Login
-* Password Reset
-* Session Management
+- User registration with email and password.
+- Login and logout.
+- Password reset emails.
+- Email verification during registration.
+- Authentication state handling.
 
 ### Cloud Firestore
 
-* Store application data
-* Store user information
-* Retrieve historical content
-* Real-time synchronization
+- Store user profile information.
+- Save first name, last name, and email.
+- Retrieve user account data.
 
----
+## 💾 Local Data Management
 
-# 🚀 Getting Started
+The application uses **SharedPreferences** through a custom `CacheHelper` class for local key-value storage.
 
-### Clone the Repository
+It provides methods to:
 
-```bash
-git clone https://github.com/elsankary02/dalel_app.git
-```
+- Save application preferences.
+- Retrieve stored values.
+- Remove specific entries.
+- Check whether a key exists.
+- Clear stored preferences.
 
-### Navigate to the Project
+## 🌍 Localization & Themes
 
-```bash
-cd dalel_app
-```
+- Arabic and English language support.
+- Localization powered by `easy_localization`.
+- Right-to-left (RTL) layout support for Arabic.
+- Light and dark themes.
+- Theme mode follows the device system settings.
 
-### Install Dependencies
+## 🚀 Getting Started
 
-```bash
-flutter pub get
-```
+### Prerequisites
 
-### Configure Firebase
+- Flutter SDK
+- Dart SDK `^3.10.8`
+- Android Studio or VS Code
+- A Firebase project
 
-1. Create a Firebase Project.
-2. Enable Authentication (Email & Password).
-3. Create a Cloud Firestore Database.
-4. Enable Firebase Storage.
-5. Add your `google-services.json` (Android) and `GoogleService-Info.plist` (iOS).
+### Installation
 
-### Run the App
+1. Clone the repository:
 
-```bash
-flutter run
-```
+   ```bash
+   git clone https://github.com/elsankary02/dalel_app.git
+   ```
 
----
+2. Navigate to the project directory:
 
-# 📸 Application Screens
+   ```bash
+   cd dalel_app
+   ```
 
-* Splash Screen
-* Onboarding
-* Login
-* Register
-* Forgot Password
-* Home
-* Historical Period Details
-* Historical Character Details
-* Search
-* Books
-* Souvenirs
-* Profile
+3. Install dependencies:
 
----
+   ```bash
+   flutter pub get
+   ```
 
-# 🏗 Architecture
+4. Configure Firebase:
 
-This project follows **Clean Architecture** principles combined with **Bloc (Cubit)** for scalable and maintainable code.
+   - Create a Firebase project.
+   - Enable Email/Password Authentication.
+   - Create a Cloud Firestore database.
+   - Configure your Android and iOS Firebase applications.
+   - Generate your Firebase configuration files.
 
-```text
-Presentation
-      │
-      ▼
-Cubit (Business Logic)
-      │
-      ▼
-Repository
-      │
-      ▼
-Firebase Services
-```
+5. Run the application:
 
----
+   ```bash
+   flutter run
+   ```
 
-# 🎯 Future Improvements
+## 👨‍💻 Developer
 
-* ❤️ Favorites
-* 🛒 Shopping Cart
-* 🌙 Dark Mode
-* 🌐 Arabic & English Support
-* 📶 Offline Mode
-
----
-
-# 👨‍💻 Developer
-
-**Mohamed Ebrahim**
+**Mohamed Ibrahim**
 
 Flutter Developer
 
-GitHub:
-https://github.com/elsankary02
-
-LinkedIn:
-https://www.linkedin.com/in/mohamed-ibrahim-3734b2330
-
-Figma:
-https://www.figma.com/design/rDL7yYQ3uH0GI45w4h0x5j/Dalel?m=auto&t=Wl8uq2hdBauVHwqI-6
+- GitHub: [@elsankary02](https://github.com/elsankary02)
+- LinkedIn: [Mohamed Ibrahim](https://www.linkedin.com/in/mohamed-ibrahim-3734b2330/)
 
 ---
 
-## ⭐ Show Your Support
+<div align="center">
 
-If you found this project helpful, please consider giving it a **⭐ Star** on GitHub.
+**Built with Flutter 💙**
 
-Your support helps motivate future improvements and new open-source projects.
-
----
-
-## 📄 License
-
-This project is licensed under the **MIT License**.
+</div>
