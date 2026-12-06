@@ -1,4 +1,3 @@
-
 <div align="center">
 
 # 🏛️ Dalel | دليل
@@ -7,21 +6,16 @@
 
 Explore historical periods, discover famous figures, learn about ancient wars, and browse historical books and souvenirs through a bilingual mobile application.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/images/dalel-dark.svg">
+  <img alt="Dalel App Showcase" src="assets/images/dalel-light.svg" width="100%">
+</picture>
+
 ![Flutter](https://img.shields.io/badge/Flutter-Mobile%20Development-02569B?logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-SDK%20%5E3.10.8-0175C2?logo=dart&logoColor=white)
 ![State Management](https://img.shields.io/badge/State%20Management-Cubit-blue)
 ![Backend](https://img.shields.io/badge/Backend-Firebase-orange?logo=firebase&logoColor=white)
 ![Localization](https://img.shields.io/badge/Localization-Arabic%20%7C%20English-green)
-
-</div>
-
----
-
-## 📱 App Showcase
-
-<div align="center">
-
-![Dalel App Showcase](assets/images/dalel-showcase.png)
 
 </div>
 
